@@ -9,11 +9,17 @@ name: Publicar posts agendados do blog
 # 10/10/2026: mesmo assim rodava entre 9h15 e 9h25. Agora sao 3 horarios
 # (minutos quebrados, que o GitHub atrasa menos que hora cheia). O primeiro que
 # rodar publica; os outros nao acham nada vencido e so conferem o push.
+#
+# 09/12/2026: em 05/12 e 09/12 nenhum horario de madrugada rodou a tempo. Mais 3 horarios
+# durante o dia como rede de seguranca.
 on:
   schedule:
     - cron: "17 3 * * *"   # 00:17 BRT
     - cron: "0 6 * * *"    # 03:00 BRT
     - cron: "43 8 * * *"   # 05:43 BRT
+    - cron: "23 11 * * *"  # 08:23 BRT
+    - cron: "37 14 * * *"  # 11:37 BRT
+    - cron: "51 17 * * *"  # 14:51 BRT
   workflow_dispatch: {}
 
 # Nunca duas rodadas ao mesmo tempo (evita publicar em dobro ou push em conflito).
