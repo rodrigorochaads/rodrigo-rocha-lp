@@ -140,10 +140,16 @@ for (const a of ordenados) {
   if (!sitemap.includes(loc)) {
     sitemap = sitemap.replace(
       '</urlset>',
-      `  <url>\n    <loc>${loc}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>`
+      `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${a.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>`
     );
   }
 }
+
+// a listagem do blog muda junto com o post mais novo
+sitemap = sitemap.replace(
+  /(<loc>[^<]*\/blog\/<\/loc>\s*<lastmod>)[^<]*(<\/lastmod>)/,
+  `$1${ordenados[ordenados.length - 1].date}$2`
+);
 
 const llms = regerarLlms(sitemap);
 

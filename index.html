@@ -690,7 +690,7 @@
     }
     @media (max-width: 480px) {
       .hero-actions { flex-direction: column; width: 100%; }
-      .hero-actions .btn { width: 100%; justify-content: center; }
+      .hero-actions .btn { width: 100%; justify-content: center; font-size: 13px; letter-spacing: 0.03em; padding-left: 14px; padding-right: 14px; gap: var(--s-2); }
       .hero-trust { flex-wrap: wrap; }
     }
 
@@ -708,6 +708,8 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 1px;
       background: var(--c-border);
+      /* a cor é só das linhas entre os itens, não das margens laterais */
+      background-clip: content-box;
     }
     .authority-item {
       background: var(--c-bg-alt);
@@ -1399,6 +1401,29 @@
       text-wrap: balance;
     }
 
+    /* PRIMEIRA TELA — o botão principal precisa aparecer sem rolar */
+    @media (min-width: 901px) {
+      .hero .container { padding-top: clamp(var(--s-6), 5vh, var(--s-16)); padding-bottom: clamp(var(--s-6), 5vh, var(--s-16)); }
+      .hero-image-wrap, .hero-ledger { max-width: clamp(300px, 52svh, 480px); }
+    }
+    @media (min-width: 901px) and (max-height: 820px) {
+      .hero-headline--pergunta { font-size: clamp(2.2rem, 7.4svh, 3.9rem); margin-bottom: var(--s-4); }
+      .hero-headline .hl-kicker { margin-bottom: var(--s-3); }
+      .hero-headline .hl-setup { font-size: 1.1rem; }
+      .hero-sub { font-size: 16px; line-height: 1.6; margin-bottom: var(--s-6); }
+      .hero-actions { gap: var(--s-3); margin-bottom: var(--s-6); }
+    }
+    @media (max-width: 900px) {
+      .hero { min-height: auto; }
+      .hero .container { padding-top: var(--s-6); padding-bottom: var(--s-8); }
+      .hero-content { display: flex; flex-direction: column; }
+      .hero-headline--pergunta { margin-bottom: var(--s-5); }
+      .hero-actions { order: 1; margin-bottom: var(--s-8); }
+      .hero-sub { order: 2; margin-bottom: var(--s-6); }
+      .hero-trust { order: 3; }
+      .hero-anchor { display: none; }
+    }
+
     /* ================================
        ONDE ESTÁ A PACIENTE PRONTA (Google primeiro)
     ================================ */
@@ -1712,44 +1737,6 @@
     .prova-num span { font-size: 12px; color: var(--c-text-3); }
     .prova-num em { display: block; margin-top: 6px; font-size: 12px; font-style: normal; color: var(--c-text-4); }
     .prova-num em strong { color: var(--c-gold); font-weight: 600; }
-    .prova-feito {
-      grid-column: 1 / -1;
-      padding: var(--s-5) var(--s-6);
-      border-top: 1px solid var(--c-border-md);
-    }
-    .prova-feito small {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--c-gold);
-      margin-bottom: var(--s-3);
-    }
-    .prova-feito ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-8); list-style: none; padding: 0; margin: 0; }
-    .prova-feito li { display: flex; align-items: flex-start; gap: var(--s-2); font-size: 14px; line-height: 1.5; color: var(--c-text); }
-    .prova-feito svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; color: var(--c-gold); }
-    .prova-bloqueio {
-      grid-column: 1 / -1;
-      padding: 0 var(--s-6) var(--s-5);
-    }
-    .prova-bloqueio small {
-      display: block;
-      font-size: 12px;
-      color: var(--c-text-3);
-      margin-bottom: var(--s-3);
-    }
-    .prova-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 var(--s-3); }
-    .prova-chips li {
-      padding: 4px 12px;
-      border: 1px solid var(--c-border-md);
-      border-radius: 999px;
-      font-size: 13px;
-      color: var(--c-text-3);
-      background: rgba(255,255,255,0.02);
-    }
-    .prova-chips s { text-decoration-color: var(--c-gold); text-decoration-thickness: 1.5px; }
-    .prova-bloqueio p { font-size: 13.5px; line-height: 1.6; color: var(--c-text-2); max-width: 640px; }
     .prova-leitura {
       grid-column: 1 / -1;
       padding: var(--s-5) var(--s-6);
@@ -2055,7 +2042,10 @@
     min-width: 0;
   }
   .busca-bar svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--c-text-3); }
-  .busca-query { white-space: nowrap; overflow: hidden; text-overflow: clip; min-width: 0; }
+  .busca-query { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  @media (max-width: 400px) {
+    .busca-bar { padding: 0 12px; gap: 8px; font-size: 14px; }
+  }
   .busca-caret {
     width: 1.5px; height: 20px; background: var(--c-gold);
     flex: 0 0 auto;
@@ -2278,7 +2268,7 @@
         "name": "Você faz Meta Ads?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sou certificado em Meta Ads pela Subido (Pedro Sobral), com recertificação anual, e uso esse conhecimento no diagnóstico da clínica. A gestão de Meta Ads está pausada no momento. Se você já anuncia no Instagram, o Google soma: pega quem viu o seu anúncio e depois foi pesquisar o procedimento. Se ainda não anuncia em nenhum dos dois, pra alto ticket eu recomendo começar pelo Google, onde está a paciente que já decidiu."
+          "text": "Hoje eu cuido só de Google. Também sou certificado em Meta Ads pela Subido (Pedro Sobral), com recertificação anual, e uso esse conhecimento no diagnóstico da clínica. Se você já anuncia no Instagram, o Google soma: pega quem viu o seu anúncio e depois foi pesquisar o procedimento. Se ainda não anuncia em nenhum dos dois, pra alto ticket eu recomendo começar pelo Google, onde está a paciente que já decidiu."
         }
       },
       {
@@ -2373,15 +2363,6 @@
           Eu trabalho pra sua clínica aparecer no topo do Google na hora em que a paciente pesquisa o procedimento. Anúncio, ficha do Maps, página e medição ficam comigo. A sua parte é atender quem chega no WhatsApp.
         </p>
         <div class="hero-actions">
-          <div class="hero-qualify">
-            <label for="heroTicketMedio">Ticket médio dos seus procedimentos?</label>
-            <select id="heroTicketMedio">
-              <option value="">Prefiro não informar agora</option>
-              <option value="Abaixo de R$1.500">Abaixo de R$1.500</option>
-              <option value="Entre R$1.500 e R$3.000">Entre R$1.500 e R$3.000</option>
-              <option value="Acima de R$3.000">Acima de R$3.000</option>
-            </select>
-          </div>
           <a href="https://wa.me/554899291215?text=Oi%20Rodrigo!%20Vim%20pelo%20site%20e%20quero%20a%20an%C3%A1lise%20gratuita%20da%20minha%20cl%C3%ADnica." class="btn btn--primary" id="heroWaBtn" target="_blank">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Quero minha análise gratuita
@@ -2416,7 +2397,7 @@
           <div class="hero-image-inner">
             <picture style="display:block;line-height:0;">
               <source srcset="foto.webp" type="image/webp">
-              <img src="foto.jpeg" alt="Rodrigo Rocha" fetchpriority="high" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;">
+              <img src="foto.jpeg" alt="Rodrigo Rocha" width="768" height="1408" fetchpriority="high" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;">
             </picture>
           </div>
         </div>
@@ -2543,7 +2524,7 @@
             <div class="busca-step is-on" data-step="1"><b>1</b> Ela pesquisa</div>
             <div class="busca-bar">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <span class="busca-query" id="buscaQuery">lentes de contato dental quanto custa</span><span class="busca-caret" aria-hidden="true"></span>
+              <span class="busca-query" id="buscaQuery">lentes de contato dental preço</span><span class="busca-caret" aria-hidden="true"></span>
             </div>
           
             <div class="busca-step is-on" data-step="2"><b>2</b> Sua clínica aparece</div>
@@ -2566,19 +2547,19 @@
               if (!root) return;
               var cenas = [
                 {
-                  q: 'lentes de contato dental quanto custa',
+                  q: 'lentes de contato dental preço',
                   t: 'Lentes de contato dental · Avaliação e planejamento',
                   d: 'Planejamento digital do sorriso antes de decidir. Agende sua avaliação.',
                   m: 'Oi! Vi a clínica no Google. Quero agendar uma avaliação pra lentes de contato dental.'
                 },
                 {
-                  q: 'bioestimulador de colágeno onde fazer',
+                  q: 'bioestimulador onde fazer',
                   t: 'Bioestimulador de colágeno · Avaliação individual',
                   d: 'Indicação feita em consulta, conforme o seu caso. Agende sua avaliação.',
                   m: 'Oi! Achei vocês no Google. Queria entender se o bioestimulador serve pro meu caso.'
                 },
                 {
-                  q: 'lipoaspiração hd cirurgião plástico',
+                  q: 'lipo hd cirurgião plástico',
                   t: 'Lipoaspiração · Consulta com cirurgião plástico',
                   d: 'Consulta de avaliação, exames e planejamento cirúrgico. Agende.',
                   m: 'Oi! Vi no Google. Quero marcar uma consulta de avaliação pra lipo.'
@@ -2790,16 +2771,7 @@
         <div class="prova-num"><b>600</b><span>cliques</span><em>setembro: 516 · <strong>+16%</strong></em></div>
         <div class="prova-num"><b>42</b><span>conversões</span><em>setembro: 22 · <strong>quase o dobro</strong></em></div>
         <div class="prova-num"><b>R$100,77</b><span>por conversão</span><em>setembro: R$164,53 · <strong>-39%</strong></em></div>
-        <div class="prova-feito">
-          <small>O que está por trás desses números</small>
-          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Campanhas separadas por área: face, nariz e corpo</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Medição de conversão configurada</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Anúncios revisados com base nas normas do CFM</span></li></ul>
-        </div>
-        <div class="prova-bloqueio">
-          <small>Termos de busca bloqueados, como</small>
-          <ul class="prova-chips"><li><s>curso</s></li><li><s>emprego</s></li><li><s>SUS</s></li><li><s>convênio</s></li><li><s>gratuito</s></li><li><s>desconto</s></li><li><s>não cirúrgico</s></li><li><s>sem corte</s></li></ul>
-          <p>Quem procura curso, atendimento pelo SUS ou procedimento sem cirurgia nem vê o anúncio. A verba fica pra quem pode virar paciente.</p>
-        </div>
-        <p class="prova-leitura">O primeiro mês foi de calibração e fica fora da comparação. De setembro pra outubro, a campanha foi de 22 pra 42 conversões, e cada uma passou a custar 39% menos. A verba também cresceu, de R$3.620 pra R$4.232, então parte do resultado vem de investir mais; o que mostra o trabalho de ajuste é o custo por conversão ter caído. Em cirurgia plástica o ticket é alto, então uma única paciente que fecha já paga a verba do mês com folga. Conversão é o contato que a campanha gerou, como clique pra chamar no WhatsApp, ligação ou formulário. Os dados dos meus clientes ficam em sigilo, por isso não aparece nome. Se você quiser, eu te coloco em contato com um cliente atual que aceite conversar.</p>
+        <p class="prova-leitura">O primeiro mês foi de estrutura e fica fora da comparação. De setembro pra outubro, a campanha foi de 22 pra 42 conversões, e cada uma passou a custar 39% menos. A verba também cresceu, de R$3.620 pra R$4.232, então parte do resultado vem de investir mais; o que mostra o trabalho de ajuste é o custo por conversão ter caído. Em cirurgia plástica o ticket é alto, então uma única paciente que fecha já paga a verba do mês com folga.<br><br>Conversão é o contato que a campanha gerou, como clique pra chamar no WhatsApp, ligação ou formulário. Os dados dos meus clientes ficam em sigilo, por isso não aparece nome. Se você quiser, eu te coloco em contato com um cliente atual que aceite conversar.</p>
       </div>
     </div>
   </section>
@@ -2893,7 +2865,7 @@
             <div class="about-image-inner">
               <picture>
                 <source srcset="foto-sobre.webp" type="image/webp">
-                <img src="foto-sobre.jpeg" alt="Rodrigo Rocha" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;">
+                <img src="foto-sobre.jpeg" alt="Rodrigo Rocha" width="928" height="1160" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;">
               </picture>
             </div>
           </div>
@@ -2905,7 +2877,7 @@
           <p class="about-role">Especialista em tráfego para clínicas de estética</p>
           <div class="about-paragraphs">
             <p>Sou especialista em clínicas de estética de alto ticket, da harmonização facial às facetas de porcelana, do transplante capilar aos bioestimuladores. Quando você me fala do seu procedimento, eu já sei como a paciente pesquisa, o que ela compara antes de decidir e o cuidado que o anúncio precisa ter com as normas do seu conselho.</p>
-            <p>Sou certificado em Google Ads e em Meta Ads, então conheço os dois lados da jornada da paciente: o Instagram, que desperta o desejo, e o Google, onde ela procura o procedimento. Hoje a minha gestão é concentrada no Google, e a de Meta Ads está pausada no momento.</p>
+            <p>Sou certificado em Google Ads e em Meta Ads, então conheço os dois lados da jornada da paciente: o Instagram, que desperta o desejo, e o Google, onde ela procura o procedimento. Hoje eu cuido só de Google.</p>
             <p>Trabalho com no máximo 8 clínicas ao mesmo tempo, e você fala direto comigo, do diagnóstico ao relatório. O que eu olho no fim do mês é quantos contatos a campanha gerou, no WhatsApp e na ligação, e quanto custou cada um.</p>
           </div>
           <div class="cred-badges">
@@ -3103,7 +3075,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer" id="faq-answer-7">
-            <div class="faq-answer-inner">Sou certificado em Meta Ads pela Subido (Pedro Sobral), com recertificação anual, e uso esse conhecimento no diagnóstico da clínica. A gestão de Meta Ads está pausada no momento. Se você já anuncia no Instagram, o Google soma: pega quem viu o seu anúncio e depois foi pesquisar o procedimento. Se ainda não anuncia em nenhum dos dois, pra alto ticket eu recomendo começar pelo Google, onde está a paciente que já decidiu.</div>
+            <div class="faq-answer-inner">Hoje eu cuido só de Google. Também sou certificado em Meta Ads pela Subido (Pedro Sobral), com recertificação anual, e uso esse conhecimento no diagnóstico da clínica. Se você já anuncia no Instagram, o Google soma: pega quem viu o seu anúncio e depois foi pesquisar o procedimento. Se ainda não anuncia em nenhum dos dois, pra alto ticket eu recomendo começar pelo Google, onde está a paciente que já decidiu.</div>
           </div>
         </div>
         <div class="faq-item">
@@ -3331,24 +3303,6 @@
         : 'restam apenas ' + VAGAS_RESTANTES + ' vagas.');
       note.style.display = 'inline';
     }
-
-    // QUALIFICACAO HERO — 1 pergunta rapida, pra quem ja quer falar logo. Nao bloqueia o botao.
-    (function () {
-      const select = document.getElementById('heroTicketMedio');
-      const btn = document.getElementById('heroWaBtn');
-      if (!select || !btn) return;
-      const baseMsg = 'Oi Rodrigo! Vim pelo site e quero a análise gratuita da minha clínica.';
-      select.addEventListener('change', () => {
-        const ticket = select.value;
-        const msg = ticket
-          ? baseMsg + ' Ticket médio dos procedimentos: ' + ticket + '.'
-          : baseMsg;
-        btn.href = 'https://wa.me/554899291215?text=' + encodeURIComponent(msg);
-        if (typeof gtag === 'function' && ticket) {
-          gtag('event', 'qualificacao_ticket_medio', { 'ticket_medio': ticket, 'local': 'hero' });
-        }
-      });
-    })();
 
     // QUALIFICACAO FINAL — 3 perguntas, pra quem leu a pagina inteira e chegou ate aqui. Nao bloqueia o botao.
     (function () {

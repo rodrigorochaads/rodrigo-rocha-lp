@@ -1,0 +1,4 @@
+# arquivos de bastidor: ficam no repositório, mas não vão para o site
+publicar.js
+blog/queue.json
+.github

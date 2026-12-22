@@ -28,6 +28,12 @@
       padding: calc(70px + var(--s-16)) 0 var(--s-10);
       text-align: center;
     }
+    .diag-hero h1 {
+      font-family: var(--f-display);
+      font-size: var(--t-h1);
+      font-weight: 600;
+      line-height: 1.2;
+    }
     .diag-hero p {
       max-width: 560px;
       margin: var(--s-5) auto 0;
@@ -297,7 +303,7 @@
 
           <div class="diag-question" data-index="4">
             <span class="diag-q-label">Pergunta 5 de 5</span>
-            <p class="diag-q-text">Algum criativo de antes/depois seu já foi reprovado no Meta Ads e você não entendeu exatamente por quê?</p>
+            <p class="diag-q-text">Seu anúncio, site ou perfil aparece sem o nome e o número de registro no conselho (CRM ou CRO) de quem responde pelo atendimento?</p>
             <div class="diag-answers">
               <button class="diag-answer-btn" data-value="yes">Sim</button>
               <button class="diag-answer-btn" data-value="no">Não</button>
@@ -325,7 +331,7 @@
 
         </div>
 
-        <p class="diag-disclaimer">Este diagnóstico é informativo, não é parecer jurídico nem substitui consulta a um advogado especializado ou ao seu conselho profissional. As perguntas se baseiam na Resolução CFM 2.336/2023, na Resolução CFM 2.461/2026 e na Lei 13.709/2018 (LGPD).</p>
+        <p class="diag-disclaimer">Este diagnóstico é informativo, não é parecer jurídico nem substitui consulta a um advogado especializado ou ao seu conselho profissional. As perguntas se baseiam na Resolução CFM 2.336/2023, na Resolução CFM 2.461/2026, no Código de Ética Odontológica e na Lei 13.709/2018 (LGPD).</p>
 
       </div>
     </div>
@@ -345,6 +351,7 @@
             <li><a href="../#metodo">Método CQV</a></li>
             <li><a href="../#sobre">Sobre</a></li>
             <li><a href="../blog/">Blog</a></li>
+            <li><a href="/gestor-de-trafego-para-clinica-de-estetica.html">Gestão de tráfego</a></li>
           </ul>
         </div>
         <div class="footer-nav">
@@ -376,15 +383,16 @@
         menuToggle.setAttribute('aria-expanded', 'false');
       });
     });
-    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
-      link.addEventListener('click', () => {
-        if (typeof gtag === 'function') {
-          gtag('event', 'whatsapp_click', { 'cta_location': 'diagnostico_compliance', 'cta_text': link.textContent.trim().substring(0, 60) });
-        }
-        if (typeof fbq === 'function') {
-          fbq('track', 'Contact');
-        }
-      });
+    // o botão do resultado só ganha o link depois das respostas, por isso a escuta é no documento
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="wa.me"]');
+      if (!link) return;
+      if (typeof gtag === 'function') {
+        gtag('event', 'whatsapp_click', { 'cta_location': link.id === 'diagWaBtn' ? 'diagnostico_resultado' : 'diagnostico_compliance', 'cta_text': link.textContent.trim().substring(0, 60) });
+      }
+      if (typeof fbq === 'function') {
+        fbq('track', 'Contact');
+      }
     });
 
     // DIAGNOSTICO DE COMPLIANCE
@@ -394,7 +402,7 @@
         { risk: 'Uso e divulgação de PMMA é infração ética desde junho de 2026, independente de ter causado dano ou não.', article: { href: '/blog/cfm-proibiu-pmma-o-que-muda-em-anuncio-de-procedimento-estetico.html', label: 'Veja o que muda com a proibição do PMMA' } },
         { risk: 'Sem termo específico de uso de imagem pra marketing, o paciente pode exigir remoção da foto a qualquer momento, mesmo anos depois.', article: { href: '/blog/o-que-o-cfm-permite-em-anuncio-de-procedimento-estetico.html', label: 'Entenda o que exige consentimento em anúncio de estética' } },
         { risk: 'Comparação ou desmerecimento de colegas é sempre um risco ético, mesmo sem citar nome.', article: { href: '/blog/o-que-o-cfm-permite-em-anuncio-de-procedimento-estetico.html', label: 'Entenda o que dá pra fazer em anúncio de procedimento estético' } },
-        { risk: 'Desde julho de 2026 a Meta decide aprovação pelo texto do anúncio, não só pela imagem — vale revisar o que está escrito no criativo, não só a foto.', article: null }
+        { risk: 'Nome e número de registro no conselho são obrigatórios na publicidade. Na medicina, a regra pede também a palavra “MÉDICO” e, em redes sociais e no site, esses dados na página principal do perfil.', article: { href: '/blog/o-que-o-cfm-permite-em-anuncio-de-procedimento-estetico.html', label: 'Entenda o que dá pra fazer em anúncio de procedimento estético' } }
       ];
 
       const answers = new Array(QUESTIONS.length).fill(null);
